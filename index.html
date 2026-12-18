@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lente Policrise — guarda-chuva · Morgana Lorena Dartiballe</title>
+<style>body{font-family:Georgia,serif;background:#101418;color:#eee;margin:0;padding:24px}main{max-width:920px;margin:auto}section{background:#171d23;border:1px solid #2b3642;border-radius:16px;padding:20px;margin:18px 0}textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4654;background:#0d1116;color:#eee}button{background:#d8b36a;color:#111;border:0;padding:14px 20px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:14px}.sig{position:fixed;right:16px;bottom:12px;font-style:italic;color:#d8b36a}small{color:#b9c4ce}</style></head>
+<body><main><h1>Lente Policrise</h1><p><small>Guarda-chuva geral de Morgana Lorena Dartiballe. Não estratificada em um único território: lê qualquer policrise pela gramática de continuidade — junta-mãe, ruptura, sustento, cessação, ausência de conexão e indeterminado.</small></p>
+<section><textarea id="txt" rows="9" placeholder="Descreva as frentes da policrise, uma por linha."></textarea><button onclick="ler()">Ler a policrise</button></section>
+<section id="out">Aguardando.</section></main><div class="sig">Morgana Lorena Dartiballe</div>
+<script>
+function ler(){let linhas=txt.value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+if(!linhas.length){out.textContent='Sem frentes, sem leitura. Inconclusivo.';return}
+out.innerHTML='<h2>Leitura guarda-chuva</h2>'+linhas.map((l,i)=>`<p><b>Frente ${i+1}:</b> ${l}<br><small>Forma junta com o quê? Onde rompe? O que sustenta? O que cessa? Sem evidência, indeterminado.</small></p>`).join('')+
+'<p><b>Junta-mãe:</b> o eixo que liga mais frentes — a nomear com evidência, não por chute.</p><p><b>Ausência de conexão:</b> frente sem eixo comum não se força.</p><p><small>A máquina calcula. A pessoa sela.</small></p>'}
+</script></body></html>
