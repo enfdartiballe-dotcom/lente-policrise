@@ -4,8 +4,9 @@
 <section><textarea id="txt" rows="9" placeholder="Descreva as frentes da policrise, uma por linha."></textarea><button onclick="ler()">Ler a policrise</button></section>
 <section id="out">Aguardando.</section></main><div class="sig">Morgana Lorena Dartiballe</div>
 <script>
+function escapar(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ler(){let linhas=txt.value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
 if(!linhas.length){out.textContent='Sem frentes, sem leitura. Inconclusivo.';return}
-out.innerHTML='<h2>Leitura guarda-chuva</h2>'+linhas.map((l,i)=>`<p><b>Frente ${i+1}:</b> ${l}<br><small>Forma junta com o quê? Onde rompe? O que sustenta? O que cessa? Sem evidência, indeterminado.</small></p>`).join('')+
+out.innerHTML='<h2>Leitura guarda-chuva</h2>'+linhas.map((l,i)=>`<p><b>Frente ${i+1}:</b> ${escapar(l)}<br><small>Forma junta com o quê? Onde rompe? O que sustenta? O que cessa? Sem evidência, indeterminado.</small></p>`).join('')+
 '<p><b>Junta-mãe:</b> o eixo que liga mais frentes — a nomear com evidência, não por chute.</p><p><b>Ausência de conexão:</b> frente sem eixo comum não se força.</p><p><small>A máquina calcula. A pessoa sela.</small></p>'}
 </script></body></html>
